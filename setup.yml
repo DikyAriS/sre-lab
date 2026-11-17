@@ -1,0 +1,44 @@
+---
+
+- name: Setup Dasar Web Server
+  hosts: webserver
+  become: yes
+  
+  tasks:
+    - name: Install Nginx dan UFW
+      apt:
+        name:
+          - nginx
+          - ufw
+        state: present
+        update_cache: yes
+        
+    - name: Memastikan service Nginx aktif dan berjalan
+      service:
+        name: nginx
+        state: started
+        enabled: yes
+        
+    - name: Izinkan SSH (Port 22) di Firewall
+      ufw:
+        rule: allow
+        port: '22'
+        proto: tcp
+        
+    - name: Izinkan HTTP (Port 80) di Firewall
+      ufw:
+        rule: allow
+        port: '80'
+        proto: tcp
+        
+    - name: Aktfikan UFW Firewall
+      ufw:
+        state: enabled
+        
+    - name: Deploy file index HTML dinamis ke Web Server
+      template:
+        src: ./web/index.j2
+        dest: /var/www/html/index.html
+        owner: www-data
+        group: www-data
+        mode: '0644'

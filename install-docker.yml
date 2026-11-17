@@ -1,0 +1,25 @@
+--- 
+- name: Setup Docker di Server
+  hosts: webserver
+  become: yes
+  
+  tasks:
+    - name: Install Docker
+      apt:
+        name:
+          - docker.io
+          - docker-compose
+        state: present
+        update_cache: yes
+        
+    - name: Pastikan Service Docker aktif
+      service:
+        name: docker
+        state: started
+        enabled: yes
+        
+    - name: Masukkan user ke grup docker agar tidak perlu sudo
+      user:
+        name: "{{ ansible_user }}"
+        groups: docker
+        append: yes

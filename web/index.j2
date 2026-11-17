@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Server Otomatis bos</title>
+</head>
+<body>
+    <h1>Halo dari Ansible pak bos!!</h1>
+    <p>Web Server ini dikonfigurasi 100% menggunakan kode nya mas Diky</p>
+    <hr>
+    <h3>Informasi Server:</h3>
+    <ul>
+        <li><b>Hostname:</b> {{ ansible_hostname }}</li>
+        <li><b>Sistem Operasi:</b> {{ ansible_distribution }} {{ ansible_distribution_version }}</li>
+        <li><b>Arsitektur CPU:</b> {{ ansible_architecture }}</li>
+        <li><b>Alamat IP:</b> {{ ansible_default_ipv4.address }}</li>
+    </ul>
+</body>
+</html>
