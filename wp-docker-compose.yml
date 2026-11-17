@@ -1,6 +1,6 @@
 services:
   database:
-    image: mariadb:10.11
+    image: mariadb:10.10
     restart: always
     environment:
       MYSQL_ROOT_PASSWORD: passwordrahasia
