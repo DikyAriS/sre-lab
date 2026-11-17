@@ -1,0 +1,23 @@
+name: Automasi Deploy SRE
+
+# Kapan pipeline ini berjalan?
+on:
+  push:
+    branches:
+      - main
+
+# Apa yang harus dilakukan?   
+jobs:
+  deploy-infrastuktur:
+    # Siapa yang mengeksekusi? (Laptopmu!)
+    runs-on: self-hosted
+    
+    steps:
+      # Langkah 1: GitHub menarik kode terbaru dari cloud ke laptopmu
+      - name: Ambil kode dari repository
+        user: actions/checkout@v4
+        
+      # Langkah 2: Laptopmu menjalankan Ansible untuk menembak VM KVM
+      - name: Eksekusi Ansible playbook
+        run: | 
+          ansible-playbook -i inventory.ini deploy-wp.yml --extra-vars "ansible-sudo-pass=123123"
