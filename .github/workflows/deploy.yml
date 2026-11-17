@@ -20,4 +20,4 @@ jobs:
       # Langkah 2: Laptopmu menjalankan Ansible untuk menembak VM KVM
       - name: Eksekusi Ansible playbook
         run: | 
-          ansible-playbook -i inventory.ini deploy-wp.yml --extra-vars "ansible-become-pass=123123"
+          ansible-playbook -i inventory.ini deploy-wp.yml --extra-vars "ansible_become_pass=123123"
