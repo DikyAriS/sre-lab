@@ -14,7 +14,7 @@
     
     - name: Install Node Exporter (Sensor monitoring OS)
       apt:
-        name: prometehus-node-exporter
+        name: prometheus-node-exporter
         state: present
         update_cache: yes
         
