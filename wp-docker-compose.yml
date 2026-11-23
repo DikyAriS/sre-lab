@@ -34,7 +34,7 @@ services:
       - ./prometheus.yml:/etc/prometheus/prometheus.yml
       
   grafana:
-    images: grafana/grafana:latest
+    image: grafana/grafana:latest
     restart: always
     ports:
       - "3000:3000"
