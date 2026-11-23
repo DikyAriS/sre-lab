@@ -38,7 +38,7 @@ services:
     restart: always
     ports:
       - "3000:3000"
-    environments:
+    environment:
       - GF_SECURITY_ADMIN_PASSWORD=adminrahasia
     depends_on:
       - prometheus
