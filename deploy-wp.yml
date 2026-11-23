@@ -11,6 +11,17 @@
         path: "{{ project_dir }}"
         state: directory
         mode: '0755'
+    
+    - name: Install Node Exporter (Sensor monitoring OS)
+      apt:
+        name: prometehus-node-exporter
+        state: present
+        update_cache: yes
+        
+    - name: Dorong konfigurasi prometheus ke server
+      copy:
+        src: ./prometheus.yml
+        dest: "{{ project_dir }}/prometheus.yml"
         
     - name: Dorong file docker-compose dari laptop ke server
       copy:

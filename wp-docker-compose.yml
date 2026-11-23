@@ -24,6 +24,24 @@ services:
       WORDPRESS_DB_NAME: wordpress
     volumes:
       - wp_data:/var/www/html
+      
+  prometheus:
+    image: prom/promtheus:latest
+    restart: always
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      
+  grafana:
+    images: grafana/grafana:latest
+    restart: always
+    ports:
+      - "3000:3000"
+    environments:
+      - GF_SECURITY_ADMIN_PASSWORD=adminrahasia
+    depends_on:
+      - prometheus
 
 volumes:
   db_data:
