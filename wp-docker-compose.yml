@@ -26,7 +26,7 @@ services:
       - wp_data:/var/www/html
       
   prometheus:
-    image: prom/promtheus:latest
+    image: prom/prometheus:latest
     restart: always
     ports:
       - "9090:9090"
