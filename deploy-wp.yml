@@ -18,6 +18,12 @@
         state: present
         update_cache: yes
         
+    - name: Buka port 9100 di firewall UFW untuk Node Exporter
+      ufw:
+        rule: allow
+        port: '9100'
+        proto: tcp
+        
     - name: Dorong konfigurasi prometheus ke server
       copy:
         src: ./prometheus.yml
